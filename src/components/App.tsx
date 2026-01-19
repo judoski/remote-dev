@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { TJobItem } from '../lib/types';
 import Background from './Background';
 import BookmarksButton from './BookmarksButton';
 import Container from './Container';
@@ -12,15 +13,6 @@ import ResultsCount from './ResultsCount';
 import SearchForm from './SearchForm';
 import Sidebar, { SidebarTop } from './Sidebar';
 import SortingControls from './SortingControls';
-
-export type TJobItem = {
-    badgeLetters: string;
-    company: string;
-    daysAgo: number;
-    id: number;
-    relevanceScore: number;
-    title: string;
-};
 
 type TJobListItems = {
     jobItems: TJobItem[];
