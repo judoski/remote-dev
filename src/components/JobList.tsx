@@ -1,16 +1,21 @@
 import { TJobItem } from './App';
 import JobListItem from './JobListItem';
+import Spinner from './Spinner';
 
 type TJobListItems = {
     jobItems: TJobItem[];
+    isLoading: boolean;
 };
 
-export function JobList({ jobItems }: TJobListItems) {
+export function JobList({ jobItems, isLoading }: TJobListItems) {
     return (
         <ul className='job-list'>
-            {jobItems.map(jobItem => (
-                <JobListItem key={jobItem.id} jobItem={jobItem} />
-            ))}
+            {isLoading && <Spinner />}
+
+            {!isLoading &&
+                jobItems.map(jobItem => (
+                    <JobListItem key={jobItem.id} jobItem={jobItem} />
+                ))}
         </ul>
     );
 }
