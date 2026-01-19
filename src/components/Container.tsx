@@ -1,16 +1,7 @@
-import { TJobItem } from './App';
-import JobItemContent from './JobItemContent';
-import Sidebar from './Sidebar';
-
 type Props = {
-    jobItems: TJobItem[];
+    children: React.ReactNode;
 };
 
-export default function Container({ jobItems }: Props) {
-    return (
-        <div className='container'>
-            <Sidebar jobItems={jobItems} />
-            <JobItemContent />
-        </div>
-    );
+export default function Container({ children }: Props) {
+    return <div className='container'>{children}</div>;
 }
