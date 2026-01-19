@@ -1,25 +1,9 @@
-import { useEffect, useState } from 'react';
+type Props = {
+    searchText: string;
+    setSearchText: React.Dispatch<React.SetStateAction<string>>;
+};
 
-export default function SearchForm() {
-    const [searchText, setSearchText] = useState('');
-    const [jobItems, setJobItems] = useState([]);
-
-    useEffect(() => {
-        const fetchData = async () => {
-            if (!searchText) return;
-
-            const response = await fetch(
-                `https://bytegrad.com/course-assets/projects/rmtdev/api/data?search=${searchText}`
-            );
-
-            const data = await response.json();
-            console.log(jobItems);
-            setJobItems(data.jobItems);
-        };
-
-        fetchData();
-    }, [searchText, jobItems]);
-
+export default function SearchForm({ searchText, setSearchText }: Props) {
     return (
         <form onSubmit={e => e.preventDefault()} action='#' className='search'>
             <button type='submit'>

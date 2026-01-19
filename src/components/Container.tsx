@@ -1,10 +1,15 @@
+import { TJobItem } from './App';
 import JobItemContent from './JobItemContent';
 import Sidebar from './Sidebar';
 
-export default function Container() {
+type Props = {
+    jobItems: TJobItem[];
+};
+
+export default function Container({ jobItems }: Props) {
     return (
         <div className='container'>
-            <Sidebar />
+            <Sidebar jobItems={jobItems} />
             <JobItemContent />
         </div>
     );
