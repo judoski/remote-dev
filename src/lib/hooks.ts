@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
-import { TJobItem } from './types';
+import { BASE_API_URL } from './constants';
+import { TJobItem, TJobItemExpanded } from './types';
 
 type TJobListItems = {
     jobItems: TJobItem[];
+};
+
+type TJobItemApiResponse = {
+    jobItem: TJobItemExpanded;
 };
 
 export function useActiveId() {
@@ -10,7 +15,12 @@ export function useActiveId() {
 
     useEffect(() => {
         const handleHashChange = () => {
-            const id = +window.location.hash.slice(1); //  convert to number and remove #
+            if (!window.location.hash) {
+                setActiveId(null);
+                return;
+            }
+
+            const id = parseInt(window.location.hash.slice(1)); //  convert to number and remove #
             setActiveId(id);
         };
 
@@ -24,6 +34,24 @@ export function useActiveId() {
     }, []);
 
     return activeId;
+}
+
+export function useJobItem(id: number | null) {
+    const [jobItem, setJobItem] = useState<TJobItemExpanded | null>(null);
+
+    useEffect(() => {
+        if (!id) return;
+
+        const fetchData = async () => {
+            const response = await fetch(`${BASE_API_URL}/${id}`);
+            const data: TJobItemApiResponse = await response.json();
+            console.log(data.jobItem);
+            setJobItem(data.jobItem);
+        };
+        fetchData();
+    }, [id]);
+
+    return jobItem;
 }
 
 export function useJobItems(searchText: string) {
@@ -42,7 +70,7 @@ export function useJobItems(searchText: string) {
             setIsLoading(true);
 
             const response = await fetch(
-                `https://bytegrad.com/course-assets/projects/rmtdev/api/data?search=${searchText}`
+                `${BASE_API_URL}?search=${searchText}`
             );
 
             const data: TJobListItems = await response.json();

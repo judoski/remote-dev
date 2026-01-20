@@ -6,3 +6,15 @@ export type TJobItem = {
     relevanceScore: number;
     title: string;
 };
+
+export type TJobItemExpanded = TJobItem & {
+    companyURL: string;
+    coverImgURL: string;
+    description: string;
+    duration: string;
+    location: string;
+    qualifications: string[];
+    relevanceScore: number;
+    reviews: string;
+    salary: string;
+};
