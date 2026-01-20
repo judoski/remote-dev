@@ -3,11 +3,12 @@ import BookmarkIcon from './BookmarkIcon';
 
 type TJobListItems = {
     jobItem: TJobItem;
+    isActive: boolean;
 };
 
-export default function JobListItem({ jobItem }: TJobListItems) {
+export default function JobListItem({ jobItem, isActive }: TJobListItems) {
     return (
-        <li className='job-item'>
+        <li className={`job-item ${isActive && 'job-item--active'}`}>
             <a href={`#${jobItem.id}`} className='job-item__link'>
                 <div className='job-item__badge'>{jobItem.badgeLetters}</div>
 
