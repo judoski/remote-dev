@@ -9,6 +9,8 @@ export function useJobItems(searchText: string) {
     const [jobItems, setJobItems] = useState<TJobItem[]>([]);
     const [isLoading, setIsLoading] = useState(false);
 
+    const jobItemsSliced = jobItems.slice(0, 7);
+
     useEffect(() => {
         if (!searchText) {
             setIsLoading(false);
@@ -31,5 +33,5 @@ export function useJobItems(searchText: string) {
         fetchData();
     }, [searchText]);
 
-    return { jobItems, isLoading };
+    return { jobItemsSliced, isLoading };
 }
