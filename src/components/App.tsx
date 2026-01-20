@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useJobItems } from '../lib/hooks';
+import { useActiveId, useJobItems } from '../lib/hooks';
 import Background from './Background';
 import BookmarksButton from './BookmarksButton';
 import Container from './Container';
@@ -16,24 +16,10 @@ import SortingControls from './SortingControls';
 
 function App() {
     const [searchText, setSearchText] = useState('');
-    const [activeId, setActiveId] = useState<number | null>(null);
 
     const { jobItemsSliced, isLoading } = useJobItems(searchText);
 
-    useEffect(() => {
-        const handleHashChange = () => {
-            const id = +window.location.hash.slice(1); //  convert to number and remove #
-            setActiveId(id);
-        };
-
-        handleHashChange();
-
-        window.addEventListener('hashchange', handleHashChange);
-
-        return () => {
-            window.removeEventListener('hashchange', handleHashChange);
-        };
-    }, []);
+    const activeId = useActiveId();
 
     return (
         <>
