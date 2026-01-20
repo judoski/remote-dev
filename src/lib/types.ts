@@ -15,6 +15,6 @@ export type TJobItemExpanded = TJobItem & {
     location: string;
     qualifications: string[];
     relevanceScore: number;
-    reviews: string;
+    reviews: string[];
     salary: string;
 };

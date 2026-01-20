@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useActiveId, useJobItem, useJobItems } from '../lib/hooks';
+import { useJobItems } from '../lib/hooks';
 import Background from './Background';
 import BookmarksButton from './BookmarksButton';
 import Container from './Container';
@@ -18,9 +18,6 @@ function App() {
     const [searchText, setSearchText] = useState('');
 
     const { jobItemsSliced, isLoading } = useJobItems(searchText);
-
-    const activeId = useActiveId();
-    const jobItem = useJobItem(activeId);
 
     return (
         <>
