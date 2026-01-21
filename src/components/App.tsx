@@ -17,7 +17,8 @@ import SortingControls from './SortingControls';
 function App() {
     const [searchText, setSearchText] = useState('');
 
-    const { jobItemsSliced, isLoading } = useJobItems(searchText);
+    const { jobItemsSliced, isLoading, totalNumberOfResults } =
+        useJobItems(searchText);
 
     return (
         <>
@@ -38,7 +39,9 @@ function App() {
             <Container>
                 <Sidebar>
                     <SidebarTop>
-                        <ResultsCount />
+                        <ResultsCount
+                            totalNumberOfResults={totalNumberOfResults}
+                        />
                         <SortingControls />
                     </SidebarTop>
 
