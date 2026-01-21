@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useJobItems } from '../lib/hooks';
+import { useDebounce, useJobItems } from '../lib/hooks';
 import Background from './Background';
 import BookmarksButton from './BookmarksButton';
 import Container from './Container';
@@ -16,9 +16,10 @@ import SortingControls from './SortingControls';
 
 function App() {
     const [searchText, setSearchText] = useState('');
+    const debouncedSearchText = useDebounce(searchText, 300);
 
     const { jobItemsSliced, isLoading, totalNumberOfResults } =
-        useJobItems(searchText);
+        useJobItems(debouncedSearchText);
 
     return (
         <>
