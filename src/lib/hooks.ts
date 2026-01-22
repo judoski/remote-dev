@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import toast from 'react-hot-toast';
 import { fetchJobItem, fetchJobItems } from '../services/api-client';
 import { TJobItem, TJobItemExpanded } from './types';
+import { handleError } from './utils';
 
 export function useActiveId() {
     const [activeId, setActiveId] = useState<number | null>(null);
@@ -31,15 +31,18 @@ export function useActiveId() {
 }
 
 export function useJobItem(id: number | null) {
-    const { data, isInitialLoading: isLoading } =
-        useQuery<TJobItemExpanded | null>({
-            queryKey: ['job-item', id],
-            queryFn: () => fetchJobItem(id as number),
-            staleTime: 1000 * 60 * 60, // 1 hour
-            enabled: Boolean(id), // prevents running when id is null
-            refetchOnWindowFocus: false,
-            retry: false,
-        });
+    const { data, isInitialLoading: isLoading } = useQuery<
+        TJobItemExpanded | null,
+        Error
+    >({
+        queryKey: ['job-item', id],
+        queryFn: () => fetchJobItem(id as number),
+        staleTime: 1000 * 60 * 60, // 1 hour
+        enabled: Boolean(id), // prevents running when id is null
+        refetchOnWindowFocus: false,
+        retry: false,
+        onError: handleError,
+    });
 
     return { jobItem: data, isLoading };
 }
@@ -49,12 +52,10 @@ export function useJobItems(searchText: string) {
         queryKey: ['job-items', searchText],
         queryFn: () => fetchJobItems(searchText),
         staleTime: 1000 * 60 * 60, // 1 hour
-        enabled: Boolean(searchText), // prevents running when id is null
+        enabled: Boolean(searchText), // prevents running when searchText is empty
         refetchOnWindowFocus: false,
         retry: false,
-        onError: error => {
-            toast.error(error.message);
-        },
+        onError: handleError,
     });
 
     return { jobItems: data ?? [], isLoading: isInitialLoading };
