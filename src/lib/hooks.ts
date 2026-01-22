@@ -36,7 +36,7 @@ export function useActiveId() {
 
 export function useJobItem(id: number | null) {
     const { data: jobItem, isInitialLoading: isLoading } = useQuery({
-        queryKey: ['Job-item', id],
+        queryKey: ['job-item', id],
         queryFn: () => fetchJobItem(id as number),
         staleTime: 1000 * 60 * 60, // 1 hour
         enabled: Boolean(id), // prevents running when id is null
@@ -50,9 +50,6 @@ export function useJobItem(id: number | null) {
 export function useJobItems(searchText: string) {
     const [jobItems, setJobItems] = useState<TJobItem[]>([]);
     const [isLoading, setIsLoading] = useState(false);
-
-    const totalNumberOfResults = jobItems.length;
-    const jobItemsSliced = jobItems.slice(0, 7);
 
     useEffect(() => {
         if (!searchText) {
@@ -76,7 +73,7 @@ export function useJobItems(searchText: string) {
         fetchData();
     }, [searchText]);
 
-    return { jobItemsSliced, isLoading, totalNumberOfResults };
+    return { jobItems, isLoading };
 }
 
 export function useDebounce<T>(value: T, delay: number): T {
