@@ -1,13 +1,11 @@
+import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
+import { fetchJobItem } from '../services/api-client';
 import { BASE_API_URL } from './constants';
-import { TJobItem, TJobItemExpanded } from './types';
+import { TJobItem } from './types';
 
 type TJobListItems = {
     jobItems: TJobItem[];
-};
-
-type TJobItemApiResponse = {
-    jobItem: TJobItemExpanded;
 };
 
 export function useActiveId() {
@@ -37,21 +35,14 @@ export function useActiveId() {
 }
 
 export function useJobItem(id: number | null) {
-    const [jobItem, setJobItem] = useState<TJobItemExpanded | null>(null);
-    const [isLoading, setIsLoading] = useState(false);
-
-    useEffect(() => {
-        if (!id) return;
-
-        const fetchData = async () => {
-            setIsLoading(true);
-            const response = await fetch(`${BASE_API_URL}/${id}`);
-            const data: TJobItemApiResponse = await response.json();
-            setJobItem(data.jobItem);
-            setIsLoading(false);
-        };
-        fetchData();
-    }, [id]);
+    const { data: jobItem, isInitialLoading: isLoading } = useQuery({
+        queryKey: ['Job-item', id],
+        queryFn: () => fetchJobItem(id as number),
+        staleTime: 1000 * 60 * 60, // 1 hour
+        enabled: Boolean(id), // prevents running when id is null
+        refetchOnWindowFocus: false,
+        retry: false,
+    });
 
     return { jobItem, isLoading };
 }
