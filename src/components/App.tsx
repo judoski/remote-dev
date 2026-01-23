@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Toaster } from 'react-hot-toast';
+import { RESULTS_PER_PAGE } from '../lib/constants';
 import { useDebounce, useJobItems } from '../lib/hooks';
 import Background from './Background';
 import BookmarksButton from './BookmarksButton';
@@ -24,7 +25,18 @@ function App() {
 
     // derived state
     const totalNumberOfResults = jobItems.length;
-    const jobItemsSliced = jobItems.slice(0, 7);
+    const totalNumberOfPages = Math.ceil(
+        totalNumberOfResults / RESULTS_PER_PAGE
+    );
+
+    const startIndex = (currentPage - 1) * RESULTS_PER_PAGE; // 0
+    const endIndex = currentPage * RESULTS_PER_PAGE; // 7
+
+    const jobItemsSliced = jobItems.slice(startIndex, endIndex);
+
+    useEffect(() => {
+        setCurrentPage(1); // reset page to number 1 on new fetch
+    }, [debouncedSearchText]);
 
     // event handlers/actions
     const handleChangePage = (direction: 'previous' | 'next') => {
@@ -62,6 +74,7 @@ function App() {
                     <PaginationControls
                         onClick={handleChangePage}
                         currentPage={currentPage}
+                        totalNumberOfPages={totalNumberOfPages}
                     />
                 </Sidebar>
 
