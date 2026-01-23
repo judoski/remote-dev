@@ -16,13 +16,21 @@ import Sidebar, { SidebarTop } from './Sidebar';
 import SortingControls from './SortingControls';
 
 function App() {
+    // state
     const [searchText, setSearchText] = useState('');
     const debouncedSearchText = useDebounce(searchText, 300);
-
     const { isLoading, jobItems } = useJobItems(debouncedSearchText);
+    const [currentPage, setCurrentPage] = useState(1);
 
+    // derived state
     const totalNumberOfResults = jobItems.length;
     const jobItemsSliced = jobItems.slice(0, 7);
+
+    // event handlers/actions
+    const handleChangePage = (direction: 'previous' | 'next') => {
+        if (direction === 'previous') setCurrentPage(prev => prev - 1);
+        if (direction === 'next') setCurrentPage(prev => prev + 1);
+    };
 
     return (
         <>
@@ -51,7 +59,10 @@ function App() {
 
                     <JobList jobItems={jobItemsSliced} isLoading={isLoading} />
 
-                    <PaginationControls />
+                    <PaginationControls
+                        onClick={handleChangePage}
+                        currentPage={currentPage}
+                    />
                 </Sidebar>
 
                 <JobItemContent />
