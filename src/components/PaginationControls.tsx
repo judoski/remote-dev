@@ -1,7 +1,8 @@
 import { ArrowLeftIcon, ArrowRightIcon } from '@radix-ui/react-icons';
+import { TPageDirection } from '../lib/types';
 
 interface Props {
-    onClick: (direction: 'previous' | 'next') => void;
+    onClick: (direction: TPageDirection) => void;
     currentPage: number;
     totalNumberOfPages: number;
 }
@@ -35,7 +36,7 @@ export default function PaginationControls({
 type TPaginationButton = {
     currentPage: number;
     onClick: () => void;
-    direction: 'previous' | 'next';
+    direction: TPageDirection;
 };
 
 function PaginationButton({

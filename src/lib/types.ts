@@ -18,3 +18,7 @@ export type TJobItemExpanded = TJobItem & {
     reviews: string[];
     salary: string;
 };
+
+export type TsortBy = 'relevant' | 'recent';
+
+export type TPageDirection = 'previous' | 'next';
