@@ -1,32 +1,48 @@
 import { TsortBy } from '../lib/types';
 
-type Props = {
+type SortingControlsProps = {
     onClick: (newsortBy: TsortBy) => void;
     sortBy: TsortBy;
 };
 
-export default function SortingControls({ onClick, sortBy }: Props) {
+export default function SortingControls({
+    onClick,
+    sortBy,
+}: SortingControlsProps) {
     return (
         <section className='sorting'>
-            <i className='fa-solid fa-arrow-down-short-wide'></i>
-
-            <button
-                className={`sorting__button sorting__button--relevant ${
-                    sortBy === 'relevant' ? 'sorting__button--active' : ''
-                }`}
+            <SortingButtons
                 onClick={() => onClick('relevant')}
+                isActive={sortBy === 'relevant'}
             >
                 Relevant
-            </button>
+            </SortingButtons>
 
-            <button
-                className={`sorting__button sorting__button--recent ${
-                    sortBy === 'recent' ? 'sorting__button--active' : ''
-                }`}
+            <SortingButtons
                 onClick={() => onClick('recent')}
+                isActive={sortBy === 'recent'}
             >
                 Recent
-            </button>
+            </SortingButtons>
         </section>
+    );
+}
+
+type Props = {
+    onClick: () => void;
+    isActive: boolean;
+    children: React.ReactNode;
+};
+
+function SortingButtons({ onClick, isActive, children }: Props) {
+    return (
+        <button
+            className={`sorting__button ${
+                isActive ? 'sorting__button--active' : ''
+            }`}
+            onClick={onClick}
+        >
+            {children}
+        </button>
     );
 }
