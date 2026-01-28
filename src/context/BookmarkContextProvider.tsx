@@ -1,4 +1,4 @@
-import { createContext, useState } from 'react';
+import { createContext, useEffect, useState } from 'react';
 
 interface Props {
     children: React.ReactNode;
@@ -12,7 +12,13 @@ type BookmarkContextProps = {
 export const BookmarkContext = createContext<BookmarkContextProps | null>(null);
 
 export default function BookmarkContextProvider({ children }: Props) {
-    const [bookmarkedIds, setBookmarkIds] = useState<number[]>([]);
+    const [bookmarkedIds, setBookmarkIds] = useState<number[]>(() =>
+        JSON.parse(localStorage.getItem('bookmarkedIds') || '[]')
+    );
+
+    useEffect(() => {
+        localStorage.setItem('bookmarkedIds', JSON.stringify(bookmarkedIds));
+    }, [bookmarkedIds]);
 
     const handleToggleBookmark = (id: number) => {
         if (bookmarkedIds.includes(id))
