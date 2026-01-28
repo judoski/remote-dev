@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { fetchJobItem, fetchJobItems } from '../services/api-client';
 import { TJobItem, TJobItemExpanded } from './types';
 import { handleError } from './utils';
+import { BookmarkContext } from '../context/BookmarkContextProvider';
 
 export function useActiveId() {
     const [activeId, setActiveId] = useState<number | null>(null);
@@ -73,4 +74,13 @@ export function useDebounce<T>(value: T, delay: number): T {
     }, [value, delay]);
 
     return debouncedValue;
+}
+
+export function useBookmarks() {
+    const context = useContext(BookmarkContext);
+
+    if (!context)
+        throw new Error('useBookmarks must be used within BookmarksProvider');
+
+    return context;
 }
