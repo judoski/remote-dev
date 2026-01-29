@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { useContext, useEffect, useState } from 'react';
+import { BookmarkContext } from '../context/BookmarkContextProvider';
 import { fetchJobItem, fetchJobItems } from '../services/api-client';
 import { TJobItem, TJobItemExpanded } from './types';
 import { handleError } from './utils';
-import { BookmarkContext } from '../context/BookmarkContextProvider';
 
 export function useActiveId() {
     const [activeId, setActiveId] = useState<number | null>(null);
@@ -75,6 +75,20 @@ export function useDebounce<T>(value: T, delay: number): T {
 
     return debouncedValue;
 }
+
+export function useLocalStorage<T>(key: string, initialValue: T) {
+    const [value, setValue] = useState<T>(() =>
+        JSON.parse(localStorage.getItem(key) || JSON.stringify(initialValue))
+    );
+
+    useEffect(() => {
+        localStorage.setItem(key, JSON.stringify(value));
+    }, [key, value]);
+
+    return [value, setValue] as const;
+}
+
+// -----------------------------------------------------------
 
 export function useBookmarks() {
     const context = useContext(BookmarkContext);
