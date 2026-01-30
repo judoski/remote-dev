@@ -1,5 +1,6 @@
 import { createContext } from 'react';
-import { useLocalStorage } from '../lib/hooks';
+import { useJobItems, useLocalStorage } from '../lib/hooks';
+import { TJobItemExpanded } from '../lib/types';
 
 interface Props {
     children: React.ReactNode;
@@ -8,6 +9,8 @@ interface Props {
 type BookmarkContextProps = {
     bookmarkedIds: number[];
     handleToggleBookmark: (id: number) => void;
+    isLoading: boolean;
+    bookmarkedJobItems: TJobItemExpanded[];
 };
 
 export const BookmarkContext = createContext<BookmarkContextProps | null>(null);
@@ -18,6 +21,9 @@ export default function BookmarkContextProvider({ children }: Props) {
         []
     );
 
+    const { jobItems: bookmarkedJobItems, isLoading } =
+        useJobItems(bookmarkedIds);
+
     const handleToggleBookmark = (id: number) => {
         if (bookmarkedIds.includes(id))
             setBookmarkIds(prev => prev.filter(item => item !== id));
@@ -26,7 +32,12 @@ export default function BookmarkContextProvider({ children }: Props) {
 
     return (
         <BookmarkContext.Provider
-            value={{ bookmarkedIds, handleToggleBookmark }}
+            value={{
+                bookmarkedIds,
+                bookmarkedJobItems,
+                isLoading,
+                handleToggleBookmark,
+            }}
         >
             {children}
         </BookmarkContext.Provider>

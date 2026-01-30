@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQueries, useQuery } from '@tanstack/react-query';
 import { useContext, useEffect, useState } from 'react';
 import { BookmarkContext } from '../context/BookmarkContextProvider';
 import { fetchJobItem, fetchJobItems } from '../services/api-client';
@@ -48,7 +48,29 @@ export function useJobItem(id: number | null) {
     return { jobItem: data, isLoading };
 }
 
-export function useJobItems(searchText: string) {
+export function useJobItems(ids: number[]) {
+    const validIds = ids.filter(id => Number.isFinite(id));
+
+    const results = useQueries({
+        queries: validIds.map(id => ({
+            queryKey: ['job-item', id],
+            queryFn: () => fetchJobItem(id),
+            staleTime: 1000 * 60 * 60, // 1 hour
+            refetchOnWindowFocus: false,
+            retry: false,
+            onError: handleError,
+        })),
+    });
+
+    const jobItems = results
+        .map(result => result.data)
+        .filter(jobItem => jobItem !== undefined) as TJobItemExpanded[];
+    const isLoading = results.some(result => result.isLoading);
+
+    return { jobItems, isLoading };
+}
+
+export function useSearchQuery(searchText: string) {
     const { data, isInitialLoading } = useQuery<TJobItem[], Error>({
         queryKey: ['job-items', searchText],
         queryFn: () => fetchJobItems(searchText),
