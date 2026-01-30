@@ -4,6 +4,7 @@ import { BookmarkContext } from '../context/BookmarkContextProvider';
 import { fetchJobItem, fetchJobItems } from '../services/api-client';
 import { TJobItem, TJobItemExpanded } from './types';
 import { handleError } from './utils';
+import { ActiveIdContext } from '../context/ActiveIdContextProvider';
 
 export function useActiveId() {
     const [activeId, setActiveId] = useState<number | null>(null);
@@ -112,11 +113,24 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
 
 // -----------------------------------------------------------
 
-export function useBookmarks() {
+export function useBookmarksContext() {
     const context = useContext(BookmarkContext);
 
     if (!context)
-        throw new Error('useBookmarks must be used within BookmarksProvider');
+        throw new Error(
+            'useBookmarksContext must be used within BookmarksContextProvider'
+        );
+
+    return context;
+}
+
+export function useActiveIdContext() {
+    const context = useContext(ActiveIdContext);
+
+    if (!context)
+        throw new Error(
+            'useActiveIdContext must be used within ActiveIdContextProvider'
+        );
 
     return context;
 }
