@@ -1,11 +1,20 @@
-import { TriangleDownIcon } from "@radix-ui/react-icons";
+import { TriangleDownIcon } from '@radix-ui/react-icons';
+import { useState } from 'react';
+import BookmarksPopover from './BookmarksPopover';
 
 export default function BookmarksButton() {
-  return (
-    <section>
-      <button className="bookmarks-btn">
-        Bookmarks <TriangleDownIcon />
-      </button>
-    </section>
-  );
+    const [isOpen, setisOpen] = useState(false);
+
+    return (
+        <section>
+            <button
+                className='bookmarks-btn'
+                onClick={() => setisOpen(!isOpen)}
+            >
+                Bookmarks <TriangleDownIcon />
+            </button>
+
+            {isOpen && <BookmarksPopover />}
+        </section>
+    );
 }
