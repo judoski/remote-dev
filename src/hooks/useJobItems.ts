@@ -1,6 +1,6 @@
 import { useQueries } from '@tanstack/react-query';
+import { baseQueries } from '../lib/queryDefaults';
 import { TJobItemExpanded } from '../lib/types';
-import { handleError } from '../lib/utils';
 import { fetchJobItem } from '../services/api-client';
 
 export default function useJobItems(ids: number[]) {
@@ -10,10 +10,7 @@ export default function useJobItems(ids: number[]) {
         queries: validIds.map(id => ({
             queryKey: ['job-item', id],
             queryFn: () => fetchJobItem(id),
-            staleTime: 1000 * 60 * 60, // 1 hour
-            refetchOnWindowFocus: false,
-            retry: false,
-            onError: handleError,
+            ...baseQueries(),
         })),
     });
 
