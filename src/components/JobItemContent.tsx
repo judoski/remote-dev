@@ -1,6 +1,6 @@
+import { BookmarkIcon } from '@radix-ui/react-icons';
+import { useActiveIdContext } from '../hooks/useContext';
 import useJobItem from '../hooks/useJobItem';
-import { useActiveIdContext } from '../lib/hooks';
-import BookmarkIcon from './BookmarkIcon';
 import Spinner from './Spinner';
 
 export default function JobItemContent() {
@@ -34,7 +34,7 @@ export default function JobItemContent() {
                                 {jobItem.daysAgo}d
                             </time>
 
-                            <BookmarkIcon id={jobItem.id} />
+                            <BookmarkIcon id={String(jobItem.id)} />
                         </div>
                     </div>
 

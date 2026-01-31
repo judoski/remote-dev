@@ -1,4 +1,4 @@
-import { useActiveIdContext, useJobListContext } from '../lib/hooks';
+import { useActiveIdContext, useJobListContext } from '../hooks/useContext';
 import JobListItem from './JobListItem';
 import Spinner from './Spinner';
 

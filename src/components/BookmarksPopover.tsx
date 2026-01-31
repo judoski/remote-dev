@@ -1,5 +1,5 @@
 import { JobListContext } from '../context/JobListContextProvider';
-import { useBookmarksContext } from '../lib/hooks';
+import { useBookmarksContext } from '../hooks/useContext';
 import JobList from './JobList';
 
 export default function BookmarksPopover() {

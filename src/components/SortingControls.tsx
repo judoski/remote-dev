@@ -1,4 +1,4 @@
-import { useJobItemsContext } from '../lib/hooks';
+import { useJobItemsContext } from '../hooks/useContext';
 
 export default function SortingControls() {
     const { sortBy, handleChangeSortBy } = useJobItemsContext();

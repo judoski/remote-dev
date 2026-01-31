@@ -6,8 +6,8 @@ import {
     useState,
 } from 'react';
 import { RESULTS_PER_PAGE } from '../lib/constants';
-import { useJobListContext, useSearchTextContext } from '../lib/hooks';
 import { TJobItem, TPageDirection, TsortBy } from '../lib/types';
+import { useSearchTextContext, useJobListContext } from '../hooks/useContext';
 
 type Props = {
     children: React.ReactNode;

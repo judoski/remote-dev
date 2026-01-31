@@ -1,4 +1,4 @@
-import { useSearchTextContext } from '../lib/hooks';
+import { useSearchTextContext } from '../hooks/useContext';
 
 export default function SearchForm() {
     const { searchText, handleChangeSearchText } = useSearchTextContext();

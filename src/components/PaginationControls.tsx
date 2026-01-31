@@ -1,6 +1,6 @@
 import { ArrowLeftIcon, ArrowRightIcon } from '@radix-ui/react-icons';
-import { useJobItemsContext } from '../lib/hooks';
 import { TPageDirection } from '../lib/types';
+import { useJobItemsContext } from '../hooks/useContext';
 
 export default function PaginationControls() {
     const { currentPage, totalNumberOfPages, handleChangePage } =

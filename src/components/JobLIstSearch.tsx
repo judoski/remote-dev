@@ -1,5 +1,5 @@
 import { JobListContext } from '../context/JobListContextProvider';
-import { useJobItemsContext, useJobListContext } from '../lib/hooks';
+import { useJobItemsContext, useJobListContext } from '../hooks/useContext';
 import JobList from './JobList';
 
 export default function JobLIstSearch() {

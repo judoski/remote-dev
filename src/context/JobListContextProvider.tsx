@@ -1,7 +1,7 @@
 import { createContext } from 'react';
 import useSearchQuery from '../hooks/useSearchQuery';
-import { useSearchTextContext } from '../lib/hooks';
 import { TJobItem } from '../lib/types';
+import { useSearchTextContext } from '../hooks/useContext';
 
 type Props = {
     children: React.ReactNode;
