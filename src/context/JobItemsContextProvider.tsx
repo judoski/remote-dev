@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from 'react';
+import { createContext, useEffect, useMemo, useState } from 'react';
 import { RESULTS_PER_PAGE } from '../lib/constants';
 import { useJobListContext, useSearchTextContext } from '../lib/hooks';
 import { TJobItem, TPageDirection, TsortBy } from '../lib/types';
@@ -32,21 +32,30 @@ export default function JobItemsContextProvider({ children }: Props) {
     // derived state
     const totalNumberOfResults = jobItems.length;
 
-    const sortedJobItems = [...jobItems].sort((a, b) => {
-        if (sortBy === 'relevant') {
-            return b.relevanceScore - a.relevanceScore; // higher relevanceScore first
-        } else {
-            return a.daysAgo - b.daysAgo; // more recent (lower daysAgo) first
-        }
-    });
+    const sortedJobItems = useMemo(
+        () =>
+            [...jobItems].sort((a, b) => {
+                if (sortBy === 'relevant') {
+                    return b.relevanceScore - a.relevanceScore; // higher relevanceScore first
+                } else {
+                    return a.daysAgo - b.daysAgo; // more recent (lower daysAgo) first
+                }
+            }),
+        [
+            sortBy,
+            jobItems, // recalculate when jobItems change (new fetch)
+        ]
+    );
 
     const totalNumberOfPages = Math.ceil(
         totalNumberOfResults / RESULTS_PER_PAGE
     );
 
-    const startIndex = (currentPage - 1) * RESULTS_PER_PAGE; // 0
-    const endIndex = currentPage * RESULTS_PER_PAGE; // 7
-    const jobItemsSortedAndSliced = sortedJobItems.slice(startIndex, endIndex);
+    const jobItemsSortedAndSliced = useMemo(() => {
+        const startIndex = (currentPage - 1) * RESULTS_PER_PAGE; // 0
+        const endIndex = currentPage * RESULTS_PER_PAGE; // 7
+        return sortedJobItems.slice(startIndex, endIndex);
+    }, [currentPage, sortedJobItems]);
 
     useEffect(() => {
         setCurrentPage(1); // reset page to number 1 on new fetch
