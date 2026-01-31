@@ -1,4 +1,10 @@
-import { createContext, useEffect, useMemo, useState } from 'react';
+import {
+    createContext,
+    useCallback,
+    useEffect,
+    useMemo,
+    useState,
+} from 'react';
 import { RESULTS_PER_PAGE } from '../lib/constants';
 import { useJobListContext, useSearchTextContext } from '../lib/hooks';
 import { TJobItem, TPageDirection, TsortBy } from '../lib/types';
@@ -7,7 +13,7 @@ type Props = {
     children: React.ReactNode;
 };
 
-type JobitemsContextType = {
+type JobItemsContextType = {
     jobItems: TJobItem[];
     jobItemsSortedAndSliced: TJobItem[];
     totalNumberOfResults: number;
@@ -15,10 +21,10 @@ type JobitemsContextType = {
     totalNumberOfPages: number;
     sortBy: TsortBy;
     handleChangePage: (direction: TPageDirection) => void;
-    handleChangesortBy: (newsortBy: TsortBy) => void;
+    handleChangeSortBy: (newsortBy: TsortBy) => void;
 };
 
-export const JobItemsContext = createContext<JobitemsContextType | null>(null);
+export const JobItemsContext = createContext<JobItemsContextType | null>(null);
 
 export default function JobItemsContextProvider({ children }: Props) {
     //dependecy on other contexts
@@ -62,29 +68,47 @@ export default function JobItemsContextProvider({ children }: Props) {
     }, [debouncedSearchText]);
 
     // event handlers/actions
-    const handleChangePage = (direction: TPageDirection) => {
-        if (direction === 'previous') setCurrentPage(prev => prev - 1);
-        if (direction === 'next') setCurrentPage(prev => prev + 1);
-    };
+    const handleChangePage = useCallback(
+        () => (direction: TPageDirection) => {
+            if (direction === 'previous') setCurrentPage(prev => prev - 1);
+            if (direction === 'next') setCurrentPage(prev => prev + 1);
+        },
+        []
+    );
 
-    const handleChangesortBy = (newsortBy: TsortBy) => {
-        setCurrentPage(1); // reset page to number 1 on sort change
-        setSortBy(newsortBy);
-    };
+    const handleChangeSortBy = useCallback(
+        () => (newSortBy: TsortBy) => {
+            setCurrentPage(1); // reset page to number 1 on sort change
+            setSortBy(newSortBy);
+        },
+        []
+    );
+
+    const contextValue = useMemo(
+        () => ({
+            jobItems,
+            jobItemsSortedAndSliced,
+            totalNumberOfResults,
+            currentPage,
+            totalNumberOfPages,
+            sortBy,
+            handleChangePage,
+            handleChangeSortBy,
+        }),
+        [
+            jobItems,
+            jobItemsSortedAndSliced,
+            totalNumberOfResults,
+            currentPage,
+            totalNumberOfPages,
+            sortBy,
+            handleChangePage,
+            handleChangeSortBy,
+        ]
+    );
 
     return (
-        <JobItemsContext.Provider
-            value={{
-                jobItems,
-                jobItemsSortedAndSliced,
-                totalNumberOfResults,
-                currentPage,
-                totalNumberOfPages,
-                sortBy,
-                handleChangePage,
-                handleChangesortBy,
-            }}
-        >
+        <JobItemsContext.Provider value={contextValue}>
             {children}
         </JobItemsContext.Provider>
     );

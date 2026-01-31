@@ -1,19 +1,19 @@
 import { useJobItemsContext } from '../lib/hooks';
 
 export default function SortingControls() {
-    const { sortBy, handleChangesortBy } = useJobItemsContext();
+    const { sortBy, handleChangeSortBy } = useJobItemsContext();
 
     return (
         <section className='sorting'>
             <SortingButtons
-                onClick={() => handleChangesortBy('relevant')}
+                onClick={() => handleChangeSortBy('relevant')}
                 isActive={sortBy === 'relevant'}
             >
                 Relevant
             </SortingButtons>
 
             <SortingButtons
-                onClick={() => handleChangesortBy('recent')}
+                onClick={() => handleChangeSortBy('recent')}
                 isActive={sortBy === 'recent'}
             >
                 Recent
