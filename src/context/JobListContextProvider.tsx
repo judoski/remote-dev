@@ -1,5 +1,6 @@
 import { createContext } from 'react';
-import { useSearchQuery, useSearchTextContext } from '../lib/hooks';
+import useSearchQuery from '../hooks/useSearchQuery';
+import { useSearchTextContext } from '../lib/hooks';
 import { TJobItem } from '../lib/types';
 
 type Props = {

@@ -1,5 +1,5 @@
 import { createContext, useState } from 'react';
-import { useDebounce } from '../lib/hooks';
+import useDebounce from '../hooks/useDebounce';
 
 type Props = {
     children: React.ReactNode;

@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import { useActiveId } from '../lib/hooks';
+import useActiveId from '../hooks/useActiveId';
 
 type Props = {
     children: React.ReactNode;

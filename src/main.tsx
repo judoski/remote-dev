@@ -14,17 +14,17 @@ const queryClient = new QueryClient();
 ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
         <QueryClientProvider client={queryClient}>
-            <BookmarkContextProvider>
-                <ActiveIdContextProvider>
-                    <SearchTextContextProvider>
-                        <JobListContextProvider>
-                            <JobItemsContextProvider>
+            <SearchTextContextProvider>
+                <JobListContextProvider>
+                    <JobItemsContextProvider>
+                        <ActiveIdContextProvider>
+                            <BookmarkContextProvider>
                                 <App />
-                            </JobItemsContextProvider>
-                        </JobListContextProvider>
-                    </SearchTextContextProvider>
-                </ActiveIdContextProvider>
-            </BookmarkContextProvider>
+                            </BookmarkContextProvider>
+                        </ActiveIdContextProvider>
+                    </JobItemsContextProvider>
+                </JobListContextProvider>
+            </SearchTextContextProvider>
         </QueryClientProvider>
     </React.StrictMode>
 );

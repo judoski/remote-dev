@@ -1,6 +1,7 @@
 import { createContext } from 'react';
-import { useJobItems, useLocalStorage } from '../lib/hooks';
 import { TJobItemExpanded } from '../lib/types';
+import useJobItems from '../hooks/useJobItems';
+import useLocalStorage from '../hooks/useLocalStorage';
 
 interface Props {
     children: React.ReactNode;

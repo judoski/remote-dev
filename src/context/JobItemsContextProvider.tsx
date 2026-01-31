@@ -68,21 +68,15 @@ export default function JobItemsContextProvider({ children }: Props) {
     }, [debouncedSearchText]);
 
     // event handlers/actions
-    const handleChangePage = useCallback(
-        () => (direction: TPageDirection) => {
-            if (direction === 'previous') setCurrentPage(prev => prev - 1);
-            if (direction === 'next') setCurrentPage(prev => prev + 1);
-        },
-        []
-    );
+    const handleChangePage = useCallback((direction: TPageDirection) => {
+        if (direction === 'previous') setCurrentPage(prev => prev - 1);
+        if (direction === 'next') setCurrentPage(prev => prev + 1);
+    }, []);
 
-    const handleChangeSortBy = useCallback(
-        () => (newSortBy: TsortBy) => {
-            setCurrentPage(1); // reset page to number 1 on sort change
-            setSortBy(newSortBy);
-        },
-        []
-    );
+    const handleChangeSortBy = useCallback((newSortBy: TsortBy) => {
+        setCurrentPage(1); // reset page to number 1 on sort change
+        setSortBy(newSortBy);
+    }, []);
 
     const contextValue = useMemo(
         () => ({

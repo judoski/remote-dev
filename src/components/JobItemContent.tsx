@@ -1,4 +1,5 @@
-import { useActiveIdContext, useJobItem } from '../lib/hooks';
+import useJobItem from '../hooks/useJobItem';
+import { useActiveIdContext } from '../lib/hooks';
 import BookmarkIcon from './BookmarkIcon';
 import Spinner from './Spinner';
 
