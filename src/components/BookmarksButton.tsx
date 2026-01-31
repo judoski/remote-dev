@@ -10,11 +10,7 @@ export default function BookmarksButton() {
         const handleClick = (e: MouseEvent) => {
             if (!(e.target instanceof Node)) return;
 
-            if (
-                containerRef.current &&
-                !containerRef.current?.contains(e.target)
-            )
-                setisOpen(false);
+            if (!containerRef.current?.contains(e.target)) setisOpen(false);
         };
 
         document.addEventListener('click', handleClick);

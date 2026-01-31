@@ -1,10 +1,13 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useContext, useEffect, useState } from 'react';
+import { ActiveIdContext } from '../context/ActiveIdContextProvider';
 import { BookmarkContext } from '../context/BookmarkContextProvider';
+import { JobItemsContext } from '../context/JobItemsContextProvider';
+import { JobListContext } from '../context/JobListContextProvider';
+import { SearchTextContext } from '../context/SearchTextContextProvider';
 import { fetchJobItem, fetchJobItems } from '../services/api-client';
 import { TJobItem, TJobItemExpanded } from './types';
 import { handleError } from './utils';
-import { ActiveIdContext } from '../context/ActiveIdContextProvider';
 
 export function useActiveId() {
     const [activeId, setActiveId] = useState<number | null>(null);
@@ -130,6 +133,39 @@ export function useActiveIdContext() {
     if (!context)
         throw new Error(
             'useActiveIdContext must be used within ActiveIdContextProvider'
+        );
+
+    return context;
+}
+
+export function useSearchTextContext() {
+    const context = useContext(SearchTextContext);
+
+    if (!context)
+        throw new Error(
+            'useSearchTextContext must be used within SearchTextContextProvider'
+        );
+
+    return context;
+}
+
+export function useJobItemsContext() {
+    const context = useContext(JobItemsContext);
+
+    if (!context)
+        throw new Error(
+            'useJobItemsContext must be used within JobItemsContextProvider'
+        );
+
+    return context;
+}
+
+export function useJobListContext() {
+    const context = useContext(JobListContext);
+
+    if (!context)
+        throw new Error(
+            'useJobListContext must be used within JobListContextProvider'
         );
 
     return context;

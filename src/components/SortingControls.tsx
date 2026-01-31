@@ -1,25 +1,19 @@
-import { TsortBy } from '../lib/types';
+import { useJobItemsContext } from '../lib/hooks';
 
-type SortingControlsProps = {
-    onClick: (newsortBy: TsortBy) => void;
-    sortBy: TsortBy;
-};
+export default function SortingControls() {
+    const { sortBy, handleChangesortBy } = useJobItemsContext();
 
-export default function SortingControls({
-    onClick,
-    sortBy,
-}: SortingControlsProps) {
     return (
         <section className='sorting'>
             <SortingButtons
-                onClick={() => onClick('relevant')}
+                onClick={() => handleChangesortBy('relevant')}
                 isActive={sortBy === 'relevant'}
             >
                 Relevant
             </SortingButtons>
 
             <SortingButtons
-                onClick={() => onClick('recent')}
+                onClick={() => handleChangesortBy('recent')}
                 isActive={sortBy === 'recent'}
             >
                 Recent

@@ -5,11 +5,11 @@ type Props = {
     children: React.ReactNode;
 };
 
-type ActiveIdContext = {
+type ActiveIdContextType = {
     activeId: number | null;
 };
 
-export const ActiveIdContext = createContext<ActiveIdContext | null>(null);
+export const ActiveIdContext = createContext<ActiveIdContextType | null>(null);
 
 export default function ActiveIdContextProvider({ children }: Props) {
     const activeId = useActiveId();

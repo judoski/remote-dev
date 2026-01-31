@@ -1,22 +1,16 @@
 import { ArrowLeftIcon, ArrowRightIcon } from '@radix-ui/react-icons';
+import { useJobItemsContext } from '../lib/hooks';
 import { TPageDirection } from '../lib/types';
 
-interface Props {
-    onClick: (direction: TPageDirection) => void;
-    currentPage: number;
-    totalNumberOfPages: number;
-}
+export default function PaginationControls() {
+    const { currentPage, totalNumberOfPages, handleChangePage } =
+        useJobItemsContext();
 
-export default function PaginationControls({
-    onClick,
-    currentPage,
-    totalNumberOfPages,
-}: Props) {
     return (
         <section className='pagination'>
             {currentPage > 1 && (
                 <PaginationButton
-                    onClick={() => onClick('previous')}
+                    onClick={() => handleChangePage('previous')}
                     currentPage={currentPage}
                     direction='previous'
                 />
@@ -24,7 +18,7 @@ export default function PaginationControls({
 
             {currentPage < totalNumberOfPages && (
                 <PaginationButton
-                    onClick={() => onClick('next')}
+                    onClick={() => handleChangePage('next')}
                     currentPage={currentPage}
                     direction='next'
                 />

@@ -1,15 +1,11 @@
-import { useActiveIdContext } from '../lib/hooks';
-import { TJobItem } from '../lib/types';
+import { useActiveIdContext, useJobListContext } from '../lib/hooks';
 import JobListItem from './JobListItem';
 import Spinner from './Spinner';
 
-type TJobListItems = {
-    jobItems: TJobItem[];
-    isLoading: boolean;
-};
-
-export function JobList({ jobItems, isLoading }: TJobListItems) {
+export function JobList() {
     const { activeId } = useActiveIdContext();
+
+    const { isLoading, jobItems } = useJobListContext();
 
     return (
         <ul className='job-list'>

@@ -1,14 +1,20 @@
-import { createPortal } from 'react-dom';
-import JobList from './JobList';
+import { JobListContext } from '../context/JobListContextProvider';
 import { useBookmarksContext } from '../lib/hooks';
+import JobList from './JobList';
 
 export default function BookmarksPopover() {
     const { bookmarkedJobItems, isLoading } = useBookmarksContext();
 
-    return createPortal(
+    return (
         <div className='bookmarks-popover'>
-            <JobList jobItems={bookmarkedJobItems} isLoading={isLoading} />
-        </div>,
-        document.body
+            <JobListContext.Provider
+                value={{
+                    jobItems: bookmarkedJobItems,
+                    isLoading,
+                }}
+            >
+                <JobList />
+            </JobListContext.Provider>
+        </div>
     );
 }

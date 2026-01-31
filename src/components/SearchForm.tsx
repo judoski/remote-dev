@@ -1,9 +1,7 @@
-type Props = {
-    searchText: string;
-    setSearchText: React.Dispatch<React.SetStateAction<string>>;
-};
+import { useSearchTextContext } from '../lib/hooks';
 
-export default function SearchForm({ searchText, setSearchText }: Props) {
+export default function SearchForm() {
+    const { searchText, handleChangeSearchText } = useSearchTextContext();
     return (
         <form onSubmit={e => e.preventDefault()} action='#' className='search'>
             <button type='submit'>
@@ -11,7 +9,7 @@ export default function SearchForm({ searchText, setSearchText }: Props) {
             </button>
 
             <input
-                onChange={e => setSearchText(e.target.value)}
+                onChange={e => handleChangeSearchText(e.target.value)}
                 value={searchText}
                 spellCheck='false'
                 type='text'

@@ -4,6 +4,9 @@ import ReactDOM from 'react-dom/client';
 import App from './components/App.tsx';
 import ActiveIdContextProvider from './context/ActiveIdContextProvider.tsx';
 import BookmarkContextProvider from './context/BookmarkContextProvider.tsx';
+import JobItemsContextProvider from './context/JobItemsContextProvider.tsx';
+import JobListContextProvider from './context/JobListContextProvider.tsx';
+import SearchTextContextProvider from './context/SearchTextContextProvider.tsx';
 import './index.css';
 
 const queryClient = new QueryClient();
@@ -13,7 +16,13 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <QueryClientProvider client={queryClient}>
             <BookmarkContextProvider>
                 <ActiveIdContextProvider>
-                    <App />
+                    <SearchTextContextProvider>
+                        <JobListContextProvider>
+                            <JobItemsContextProvider>
+                                <App />
+                            </JobItemsContextProvider>
+                        </JobListContextProvider>
+                    </SearchTextContextProvider>
                 </ActiveIdContextProvider>
             </BookmarkContextProvider>
         </QueryClientProvider>
