@@ -130,6 +130,10 @@ http://localhost:5173
 
 ---
 
+## Future updates
+
+-- Unit and automated testing
+
 ## License
 
 This project is based on the original work by ByteGrad and is intended for learning and portfolio purposes.  
